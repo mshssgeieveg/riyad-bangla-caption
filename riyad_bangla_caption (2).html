@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151126"><title>RIYAD BANGLA CAPTION</title>
+<style>
+:root{--bg:#100e1b;--panel:#1c192b;--panel2:#252138;--text:#f8f5ff;--muted:#b9b2ce;--accent:#a78bfa;--accent2:#7c3aed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#292044 0,#100e1b 45%);color:var(--text);font-family:"Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;min-height:100vh}
+header{padding:28px 18px 20px;text-align:center} .logo{width:66px;height:66px;margin:0 auto 12px;border-radius:22px;background:linear-gradient(135deg,#c4b5fd,#7c3aed);display:grid;place-items:center;font-size:27px;font-weight:900;color:#fff;box-shadow:0 10px 35px #7c3aed55}
+h1{font-size:23px;margin:0;letter-spacing:1px}header p{color:var(--muted);margin:8px 0 0;font-size:13px}
+main{max-width:760px;margin:auto;padding:0 14px 36px}.search{display:flex;gap:9px;background:var(--panel);padding:10px;border:1px solid #39324f;border-radius:16px;margin-bottom:14px}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:16px;padding:5px}.search input::placeholder{color:#8f87a9}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}.cat{border:1px solid #39324f;background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:999px;white-space:nowrap;font:inherit;cursor:pointer}.cat.active{background:var(--accent2);border-color:var(--accent2);color:white}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}.topline h2{font-size:17px;margin:0}.topline span{color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#211d34,#191626);border:1px solid #38314d;border-radius:18px;padding:17px;margin-bottom:12px}.quote{font-size:17px;line-height:1.8;white-space:pre-wrap;margin:0 0 15px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #453b60;background:#2b2541;color:#f5f0ff;border-radius:10px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer}.btn.primary{background:var(--accent2);border-color:var(--accent2)}.btn.fav{margin-left:auto;color:#fda4af}.btn.fav.saved{background:#4c1d3d;border-color:#be185d}.empty{text-align:center;color:var(--muted);padding:35px 10px}.footer{text-align:center;color:#8f87a9;font-size:12px;padding:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f5f3ff;color:#251c3c;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 25px #0005;display:none;z-index:5}
+</style></head><body>
+<header><div class="logo">R</div><h1>RIYAD BANGLA CAPTION</h1><p>তোমার অনুভূতি, তোমার ক্যাপশন ✨</p></header>
+<main>
+<div class="search"><span>🔎</span><input id="search" placeholder="ক্যাপশন খুঁজুন..." autocomplete="off"></div>
+<div class="categories" id="categories"></div>
+<div class="topline"><h2 id="heading">সব ক্যাপশন</h2><span id="count"></span></div>
+<div id="list"></div><div class="footer">Made with ♥ by RIYAD</div>
+</main><div class="toast" id="toast"></div>
+<script>
+const captions=[
+{c:'Love',t:'তোমার হাসিটুকুই আমার দিনের সবচেয়ে সুন্দর মুহূর্ত।'},
+{c:'Love',t:'ভালোবাসা মানে শুধু কাছে থাকা নয়, দূরে থেকেও একজনকে অনুভব করা।'},
+{c:'Love',t:'হাজার মানুষের ভিড়েও মনটা শুধু একজনকেই খোঁজে।'},
+{c:'Love',t:'তুমি পাশে থাকলে সাধারণ দিনটাও বিশেষ হয়ে যায়।'},
+{c:'Love',t:'কিছু মানুষ জীবনে আসে, আর পুরো পৃথিবীটা বদলে দেয়।'},
+{c:'Sad',t:'সব কথা মুখে বলা যায় না, কিছু অনুভূতি নীরবেই থেকে যায়।'},
+{c:'Sad',t:'হাসির আড়ালেও কখনো কখনো অনেক না বলা গল্প থাকে।'},
+{c:'Sad',t:'সময় বদলায়, মানুষ বদলায়—স্মৃতিগুলো শুধু থেকে যায়।'},
+{c:'Sad',t:'কিছু অপেক্ষার শেষ হয় না, শুধু অভ্যাস হয়ে যায়।'},
+{c:'Sad',t:'মন খারাপেরও একটা ভাষা আছে, যা সবাই বুঝতে পারে না।'},
+{c:'Attitude',t:'নিজের গল্পটা নিজেই লিখি, অন্যের মতামত দিয়ে নয়।'},
+{c:'Attitude',t:'চুপ থাকা দুর্বলতা নয়, কখনো কখনো সেটাই সবচেয়ে শক্ত উত্তর।'},
+{c:'Attitude',t:'আমি প্রতিযোগিতা করি নিজের গতকালের সঙ্গে।'},
+{c:'Attitude',t:'সম্মান দিলে সম্মান পাবে—এটাই আমার নিয়ম।'},
+{c:'Attitude',t:'স্বপ্ন বড়, তাই পথটাও নিজের মতো করে তৈরি করছি।'},
+{c:'Football',t:'ফুটবল শুধু খেলা নয়, এটা কোটি হৃদয়ের আবেগ।'},
+{c:'Football',t:'শেষ বাঁশি বাজার আগে আশা কখনো শেষ হয় না।'},
+{c:'Football',t:'জার্সির রং আলাদা, কিন্তু ভালোবাসাটা একই—ফুটবল।'},
+{c:'Football',t:'একটা গোল, হাজারটা অনুভূতি।'},
+{c:'Football',t:'মাঠে লড়াই, মনে ভালোবাসা—এটাই ফুটবল।'},
+{c:'Islamic',t:'আল্লাহর ওপর ভরসা রাখো, তিনি উত্তম পরিকল্পনাকারী।'},
+{c:'Islamic',t:'দোয়া কখনো বৃথা যায় না; আল্লাহ জানেন কোনটা তোমার জন্য ভালো।'},
+{c:'Islamic',t:'শুকরিয়া আদায় করো, ছোট নিয়ামতেও অনেক বরকত থাকে।'},
+{c:'Islamic',t:'মন শান্ত রাখতে আল্লাহর স্মরণে ফিরে এসো।'},
+{c:'Islamic',t:'ধৈর্য ধরো, আল্লাহর রহমত অনেক বিস্তৃত।'}
+];
+const cats=[['All','সব'],['Love','❤️ ভালোবাসা'],['Sad','🌧️ কষ্ট'],['Attitude','⚡ অ্যাটিটিউড'],['Football','⚽ ফুটবল'],['Islamic','☪️ ইসলামিক'],['Favorites','⭐ প্রিয়']];
+let selected='All';let favorites=JSON.parse(localStorage.getItem('riyadCaptionFavorites')||'[]');
+const $=id=>document.getElementById(id);
+function renderCats(){ $('categories').innerHTML=cats.map(([key,label])=>`<button class="cat ${selected===key?'active':''}" data-cat="${key}">${label}</button>`).join('');$('categories').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.cat;renderCats();render()}) }
+function render(){let q=$('search').value.trim().toLowerCase();let filtered=captions.map((x,i)=>({...x,i})).filter(x=>(selected==='All'||(selected==='Favorites'?favorites.includes(x.i):x.c===selected))&&x.t.toLowerCase().includes(q));$('heading').textContent=(cats.find(x=>x[0]===selected)||cats[0])[1];$('count').textContent=filtered.length+'টি ক্যাপশন';$('list').innerHTML=filtered.length?filtered.map(x=>`<article class="card"><p class="quote">${esc(x.t)}</p><div class="actions"><button class="btn primary" data-copy="${x.i}">📋 কপি</button><button class="btn" data-share="${x.i}">↗ শেয়ার</button><button class="btn fav ${favorites.includes(x.i)?'saved':''}" data-fav="${x.i}">${favorites.includes(x.i)?'♥ প্রিয়':'♡ প্রিয়'}</button></div></article>`).join(''):'<div class="empty">কোনো ক্যাপশন পাওয়া যায়নি।</div>';bind()}
+function esc(s){return s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1800)}
+function bind(){$('list').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(captions[+b.dataset.copy].t);toast('ক্যাপশন কপি হয়েছে!')}catch(e){toast('কপি করতে টেক্সটটি নির্বাচন করুন')}});$('list').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{let i=+b.dataset.fav;favorites.includes(i)?favorites=favorites.filter(n=>n!==i):favorites.push(i);localStorage.setItem('riyadCaptionFavorites',JSON.stringify(favorites));render()});$('list').querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{let text=captions[+b.dataset.share].t;try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('শেয়ার করার জন্য কপি হয়েছে')}}catch(e){}})}
+$('search').addEventListener('input',render);renderCats();render();
+</script></body></html>
